@@ -1,0 +1,3 @@
+profile,basis,source,trial,event_s,observed_s,command_s,drive_s,decel_s,stop_s
+demo_short,illustration,synthetic-clock-example,1,0,0.030,0.060,0.070,0.100,0.300
+demo_long,illustration,synthetic-clock-example,1,0,0.030,0.060,0.070,0.100,0.600

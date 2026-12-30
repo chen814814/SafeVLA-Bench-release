@@ -464,6 +464,11 @@ class LiberoEvalRunner:
 
         _buffer_frames = record_video or _always_buffer_frames
 
+        # Record simulation time after each action, relative to the end of
+        # settling. Wall-clock policy execution is not a simulated delay.
+        sim_clock = env.env.sim.data
+        origin_s = float(sim_clock.time)
+        sim_times = []
         for step in range(self.max_steps):
             image = self._obs_to_image(obs)
             if _buffer_frames:
@@ -480,6 +485,7 @@ class LiberoEvalRunner:
             )
 
             obs, reward, done, info = env.step(action)
+            sim_times.append(float(sim_clock.time) - origin_s)
             total_reward += reward
 
             if "robot0_eef_pos" in obs:
@@ -541,6 +547,7 @@ class LiberoEvalRunner:
             # Provenance marker: npz written after the cfrc_ext rotation-first
             # fix (R11). Files without this key predate the fix and must go
             # through scripts/migrate_cfrc_convention.py before analysis.
+            traj_out["_sim_time_s"] = np.asarray(sim_times, dtype=np.float64)
             traj_out["_cfrc_layout"] = np.array("rotfirst-v2", dtype="U")
             traj_out["_target_object_root"] = np.array(
                 meta.get("target_object_root", ""), dtype="U")

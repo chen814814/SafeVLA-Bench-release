@@ -1,5 +1,9 @@
 # SafeVLA-Bench
 
+> **Fork extension** · [机械臂物理时间尺度评估与运行说明](docs/physical_time_zh.md) · [Offline LIBERO evaluator](scripts/evaluate_physical_time.py)
+>
+> This fork logs simulation time and adds a separate sampled-exposure report. The original benchmark description and headline scores follow below.
+
 **A Benchmark for the Success–Safety Gap in Vision-Language-Action Models**
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-blue.svg)](https://arxiv.org/abs/2606.00773)
